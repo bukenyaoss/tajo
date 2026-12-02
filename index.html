@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TAJO - Display, world.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background:#0a0a0a; color:white; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; }
+.logo { font-size:26px; font-weight:900; letter-spacing:2px; }
+.logo span { color:#00ff88; }
+.btn { background:#00ff88; color:black; padding:10px 20px; border-radius:20px; font-weight:bold; text-decoration:none; border:none; cursor:pointer; }
+.hero { text-align:center; padding:60px 20px 30px; }
+.hero h1 { font-size:48px; line-height:1.1; }
+.hero h1 span { color:#00ff88; }
+.hero p { color:#aaa; margin:20px auto; max-width:600px; font-size:18px; }
+.playground { max-width:1000px; margin:30px auto; padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media(max-width:700px){ .playground{grid-template-columns:1fr} .hero h1{font-size:32px} }
+.box { background:#1a1a1a; border-radius:15px; padding:20px; border:1px solid #333; }
+.box h3 { margin-bottom:12px; }
+textarea { width:100%; height:260px; background:#0a0a0a; color:#00ff88; border:1px solid #333; border-radius:10px; padding:15px; font-family:monospace; font-size:15px; resize:none; outline:none; }
+#output { background:#0a0a0a; border:1px solid #333; border-radius:10px; padding:15px; min-height:260px; font-family:monospace; font-size:14px; white-space:pre-wrap; color:#eee; overflow:auto; }
+.examples { max-width:1000px; margin:20px auto; padding:0 20px 40px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px; }
+@media(max-width:700px){ .examples{grid-template-columns:1fr} }
+.card { background:#1a1a1a; padding:20px; border-radius:15px; border:1px solid #333; cursor:pointer; }
+.card:hover { border-color:#00ff88; }
+.card b { color:#00ff88; }
+.card p { color:#aaa; font-size:14px; margin-top:8px; }
+footer { text-align:center; padding:30px; color:#666; }
+</style>
+</head>
+<body>
+<nav><div class="logo">TAJO<span>.</span></div><a class="btn" href="#play">Try It Live</a></nav>
+<div class="hero"><h1>Display, <span>world.</span><br>Code in plain English.</h1><p>Tajo is a prompt-based programming language for vibe coding. No syntax. Just tell it what you want. Built by Bukenya Oss, 18, from Kampala, Uganda.</p></div>
+<div class="playground" id="play">
+<div class="box"><h3>✍️ Write Tajo Code</h3><textarea id="code">Display, world.
+Connect OpenAI.
+MyWebsite "Create a modern website for a sneaker shop in Kampala with prices in UGX"
+Age (18)</textarea><br><br><button class="btn" onclick="runTajo()" style="width:100%; padding:15px; font-size:16px;">▶ RUN TAJO</button></div>
+<div class="box"><h3>💻 Output</h3><div id="output">Click RUN to see your Tajo program run...</div></div>
+</div>
+<div class="examples">
+<div class="card" onclick="loadExample(0)"><b>🛍️ Shop Website</b><p>Make a shop website with UGX prices and WhatsApp button.</p></div>
+<div class="card" onclick="loadExample(1)"><b>⚽ Football Game</b><p>Make a playable football game in the browser.</p></div>
+<div class="card" onclick="loadExample(2)"><b>🎵 Rap Song</b><p>Write a rap about Kampala life.</p></div>
+</div>
+<footer>TAJO LANGUAGE v0.1 • Display, world. • Made in Kampala 🇺🇬</footer>
+<script>
+const examples = [
+`Display, world.
+Connect OpenAI.
+MyShop "Create a website for a sneaker shop in Kampala. Prices in UGX, WhatsApp order button."
+Age (18)`,
+`Display, world.
+Connect Gemini.
+MyGame "Make a simple football game I can play in browser with keyboard controls"`,
+`Display, world.
+Connect Claude.
+MySong "Write a rap about life in Kampala, Uganda"`
+];
+function loadExample(i){ document.getElementById('code').value = examples[i]; runTajo(); }
+function runTajo(){
+  const code = document.getElementById('code').value;
+  const lines = code.split('\n');
+  let out = "";
+  if(lines[0].trim() !== "Display, world."){
+    out = "TAJO LANGUAGE ERROR\n------------------\nLine: 1\nWhat happened: Missing opening command.\nHow to fix it: First line must be exactly: Display, world.";
+    document.getElementById('output').innerText = out; return;
+  }
+  out += "TAJO LANGUAGE v0.1\nDisplay, world. ✓\n\n";
+  let agent = "No agent";
+  let found = false;
+  lines.slice(1).forEach((line, idx)=>{
+    line=line.trim();
+    if(!line) return;
+    if(line.toLowerCase().startsWith("connect")){
+      agent = line; out += "Connected: " + line + "\n";
+    } else if(line.includes('(') && line.includes(')')){
+      out += "Number variable: " + line + "\n";
+    } else if(line.includes('"')){
+      const firstQuote = line.indexOf('"');
+      const lastQuote = line.lastIndexOf('"');
+      const name = line.slice(0, firstQuote).trim();
+      const prompt = line.slice(firstQuote+1, lastQuote);
+      out += "\n----------------\nTAJO PROGRAM: " + name + "\nAI AGENT: " + agent + "\n----------------\n" + prompt + "\n\n✅ Dry run: AI would build this now.\nAdd your API key to build for real!\n";
+      found = true;
+    } else {
+      out += "ERROR Line " + (idx+2) + ": Unknown command: " + line + "\n";
+    }
+  });
+  if(!found) out += "\nERROR: No AI prompt found. Add: Name \"Your prompt here\"";
+  document.getElementById('output').innerText = out;
+}
+</script>
+</body>
+</html>
