@@ -91,7 +91,7 @@ def daily_report(repo):
 def main():
     if not TOKEN:
         sys.exit("Set the GITHUB_TOKEN environment variable first.")
-    username = github_get("/user")["login"]
+        username = os.environ.get("GITHUB_ACTOR", "bukenyaoss")
     print(f"Hello {username}! Your Daily Agent is running...")
     for repo in REPOSITORIES:
         pulls = daily_report(repo)
