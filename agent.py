@@ -92,7 +92,7 @@ def main():
     if not TOKEN:
         sys.exit("Set the GITHUB_TOKEN environment variable first.")
         username = os.environ.get("GITHUB_ACTOR", "bukenyaoss")
-    print(f"Hello {username}! Your Daily Agent is running...")
+        print(f"Hello {username}! Your Daily Agent is running...")
     for repo in REPOSITORIES:
         pulls = daily_report(repo)
         print(f"\nPRs NEEDING YOUR REVIEW:")
